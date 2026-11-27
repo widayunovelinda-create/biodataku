@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodata Aesthetic 🌸</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#fce4ec,#fff1e6);
+  color: #805568;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 5px 20px #d9a9bb;
+}
+h1 {
+  text-align: center;
+  color: #bd7896;
+}
+p { text-align: center; }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #e8b9ca;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+button {
+  background: #d995b1;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+button:hover { background: #bd7896; }
+#hasil {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff0f5;
+  border-radius: 15px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌸 Biodata Diriku 🌸</h1>
+<p>Welcome to My Personal Profile ♡</p>
+
+<label>Nama Lengkap</label>
+<input id="nama" placeholder="Masukkan nama">
+
+<label>Nama Panggilan</label>
+<input id="panggilan" placeholder="Nama panggilan">
+
+<label>Tempat, Tanggal Lahir</label>
+<input id="lahir" placeholder="Tempat dan tanggal lahir">
+
+<label>Sekolah</label>
+<input id="sekolah" placeholder="Nama sekolah">
+
+<label>Kelas</label>
+<input id="kelas" placeholder="Kelas">
+
+<label>Hobi</label>
+<input id="hobi" placeholder="Hobi kamu">
+
+<label>Cita-cita</label>
+<input id="cita" placeholder="Cita-cita">
+
+<label>Deskripsi Diri</label>
+<textarea id="deskripsi" placeholder="Ceritakan tentang dirimu"></textarea>
+
+<button onclick="tampilkan()">Lihat Biodata ✨</button>
+
+<div id="hasil"></div>
+</div>
+
+<script>
+function tampilkan() {
+  let data = [
+    ["Nama Lengkap","nama"],
+    ["Nama Panggilan","panggilan"],
+    ["Tempat, Tanggal Lahir","lahir"],
+    ["Sekolah","sekolah"],
+    ["Kelas","kelas"],
+    ["Hobi","hobi"],
+    ["Cita-cita","cita"],
+    ["Deskripsi Diri","deskripsi"]
+  ];
+
+  let hasil = "<h2>♡ Profil Saya ♡</h2>";
+
+  data.forEach(item => {
+    let nilai = document.getElementById(item[1]).value;
+    let aman = nilai.replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+    );
+    hasil += "<p><b>" + item[0] + ":</b> " +
+      (aman || "-") + "</p>";
+  });
+
+  document.getElementById("hasil").innerHTML = hasil;
+}
+</script>
+</body>
+</html>
